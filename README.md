@@ -263,18 +263,18 @@ El CI (`.github/workflows/ci.yml`) tiene tres jobs: chequeos y tests (con Postgr
 
 **Producción se despliega siempre desde `main`**, por pull request desde `develop`. Guía paso a paso: [`docs/cloudflare-pages.md`](docs/cloudflare-pages.md).
 
-| Pieza               | Servicio                   | Qué hace                                                                                                                            |
-| ------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Dominio y estáticos | **Cloudflare Pages**       | HTTPS y CDN para la landing. Su Function reenvía al servidor el HTML, `/api`, `/beacons` y el panel.                                |
-| Servidor Express    | **Render** (`render.yaml`) | Plan gratis y una sola instancia (los límites de intentos viven en memoria). Se suspende sin uso: un monitor lo mantiene despierto. |
-| Base e imágenes     | **Supabase**               | PostgreSQL por los poolers y el bucket público `media`. Solo el servidor se conecta.                                                |
+| Pieza               | Servicio                    | Qué hace                                                                                                                                                                    |
+| ------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dominio y estáticos | **Cloudflare Pages**        | HTTPS y CDN para la landing. Su Function reenvía al servidor el HTML, `/api`, `/beacons` y el panel.                                                                        |
+| Servidor Express    | **Droplet de DigitalOcean** | Detrás de Caddy, en `api.proyectosignal.cl`. Una sola instancia (los límites de intentos viven en memoria). Ver [`docs/despliegue-droplet.md`](docs/despliegue-droplet.md). |
+| Base e imágenes     | **Supabase**                | PostgreSQL por los poolers y el bucket público `media`. Solo el servidor se conecta.                                                                                        |
 
 En resumen:
 
 1. **Supabase:** cadenas de los poolers, bucket `media` y, una vez, `npm run db:deploy`, `npm run import:beacons` y `npm run seed` desde tu computador ([`docs/supabase.md`](docs/supabase.md)).
-2. **Secretos:** `npm run secret`; en producción se usan `ADMIN_PATH` y `EDGE_PROXY_SECRET` **nuevos**. `JWT_SECRET` y `CSRF_SECRET` los genera Render.
-3. **Render:** New → Blueprint con este repositorio (branch `main`). Compila con `npm ci --include=dev && npm run build`, migra con `npm run db:deploy` al final del build y solo despliega si el CI pasó. Sin disco, los respaldos se hacen con `npm run backup` desde tu computador.
-4. **Cloudflare Pages:** conectar el repositorio con build `npm run build:pages`, salida `apps/web/dist/public`, y las variables `BACKEND_ORIGIN` (URL de Render) y `EDGE_PROXY_SECRET` (el mismo de Render). Luego, el dominio propio y `SITE_URL` en Render.
+2. **Secretos:** `npm run secret`; en producción se usan `ADMIN_PATH` y `EDGE_PROXY_SECRET` **nuevos**. `JWT_SECRET` y `CSRF_SECRET` también son nuevos y distintos entre sí.
+3. **Droplet:** el servidor se compila con `npm ci --include=dev && npm run build`, migra con `npm run db:deploy` y arranca con `npm start`, con las variables de producción en el propio droplet (nunca en el repositorio). Caddy da el HTTPS en `api.proyectosignal.cl`. Con disco propio, el servidor puede respaldar solo (`BACKUP_INTERVAL_HOURS`); guarda copias fuera del droplet.
+4. **Cloudflare Pages:** conectar el repositorio con build `npm run build:pages`, salida `apps/web/dist/public`, y las variables `BACKEND_ORIGIN` (`https://api.proyectosignal.cl`) y `EDGE_PROXY_SECRET` (el mismo del servidor). Luego, el dominio propio y `SITE_URL` en el servidor.
 5. **App Android:** ejecuta `npm run catalogo:app` para actualizar la copia del catálogo que viaja en la APK. La URL del servidor depende del tipo de build y se define en `BeaconsAndroid/gradle.properties`: el **release** usa `signal.urlProduccion` (`https://www.proyectosignal.cl/`, solo HTTPS) y el **debug**, `signal.urlDesarrollo` (el servidor local por HTTP). Siempre el dominio público (el de Pages), nunca la URL ni las IPs del servidor de origen: el servidor rechaza lo que no llega por Cloudflare. Una URL sin `/` final, o sin `https://` en release, corta la compilación. El contrato no cambia.
 6. **Después de desplegar:** entra a `https://tu-dominio/<ADMIN_PATH>` con cada cuenta del seed y crea la contraseña definitiva; comprueba que `/admin` responde 404 y que `/beacons/1/1` responde la ficha.
 
@@ -307,4 +307,4 @@ En resumen:
 - ajustar el diseño cuando llegue la propuesta visual;
 - un ícono cuadrado de la PWA;
 - la revisión con NVDA y TalkBack;
-- desplegar en Supabase, Render y Cloudflare Pages siguiendo [`docs/cloudflare-pages.md`](docs/cloudflare-pages.md).
+- desplegar en Supabase, el droplet y Cloudflare Pages siguiendo [`docs/cloudflare-pages.md`](docs/cloudflare-pages.md).

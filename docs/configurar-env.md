@@ -144,7 +144,7 @@ Para encender la página en tu computador **no hace falta tocar nada más**. Est
 | `LOGIN_MAX_ATTEMPTS`, `LOGIN_LOCK_MINUTES`   | `5`, `15`                   | Intentos fallidos antes de bloquear una cuenta, y por cuántos minutos.                                               |
 | `LOGIN_RATE_LIMIT`, `API_RATE_LIMIT`         | `20`, `300`                 | Límites de peticiones por IP.                                                                                        |
 | `CORS_ORIGINS`                               | vacía                       | Déjala vacía: el servidor sirve la página y el panel desde el mismo origen.                                          |
-| `TRUST_PROXY`                                | `false`                     | `1` en producción si hay un proxy o balanceador delante (Render, Railway, Nginx…).                                   |
+| `TRUST_PROXY`                                | `false`                     | `1` en producción si hay un proxy o balanceador delante (Caddy, Nginx…).                                   |
 | `CSP_IMG_HOSTS`                              | vacía                       | Solo si muestras imágenes de otro dominio.                                                                           |
 | `EDGE_PROXY_SECRET`                          | comentada                   | Solo en producción con Cloudflare Pages delante ([`docs/cloudflare-pages.md`](cloudflare-pages.md)).                 |
 | `STORAGE_DRIVER`                             | `local`                     | `supabase` para guardar las imágenes en Supabase Storage ([`docs/supabase.md`](supabase.md), paso 7).                |
@@ -219,7 +219,7 @@ Un `.env` de producción parte del mismo archivo, con estos cambios:
 
 10. Con Cloudflare Pages delante, `EDGE_PROXY_SECRET` con el mismo valor que en Cloudflare.
 
-En plataformas como Render no se sube el archivo: se crean las mismas variables en su panel. El despliegue con Render y Cloudflare Pages, con `render.yaml` ya preparado, está en [`docs/cloudflare-pages.md`](cloudflare-pages.md).
+En producción no se sube el archivo: las mismas variables viven en el droplet, fuera del repositorio. El despliegue con Cloudflare Pages está en [`docs/cloudflare-pages.md`](cloudflare-pages.md) y el del servidor, en [`docs/despliegue-droplet.md`](despliegue-droplet.md).
 
 ## Problemas frecuentes
 

@@ -8,7 +8,7 @@ SIGNAL es navegación interior con beacons BLE para personas con discapacidad vi
 - `BeaconsAndroid/`: app Android en Kotlin y Jetpack Compose.
 - `e2e/`: Playwright y axe. `lighthouserc.cjs`: Lighthouse CI móvil.
 - `docs/`: guías ([`.env`](docs/configurar-env.md), [Supabase](docs/supabase.md), [despliegue](docs/cloudflare-pages.md)) y [diagramas](docs/diagramas/README.md).
-- Producción: Cloudflare Pages + Render (`render.yaml`) + Supabase, desplegados **desde `main`**.
+- Producción: Cloudflare Pages (`www.proyectosignal.cl`) + servidor Express en un droplet de DigitalOcean con Caddy (`api.proyectosignal.cl`, ver [`docs/despliegue-droplet.md`](docs/despliegue-droplet.md)) + Supabase, desplegados **desde `main`**.
 
 ## Reglas que no se rompen
 
@@ -100,7 +100,7 @@ Por ejemplo, `frontend-design` pide elegir tipografías y paletas «distintivas�
 - `e2e/pwa.spec.ts` usa un perfil persistente: en incógnito Chrome no permite instalar la PWA.
 - Los textos `.visually-hidden` dentro de contenedores con scroll necesitan un ancestro con `position: relative`.
 - Cloudflare Pages redirige `/archivo.html` a `/archivo`; la Function sigue esa redirección para responder en la misma URL. `index.html` nunca se sirve desde Pages: es la plantilla que completa el servidor.
-- Detrás de Pages, el servidor ve el host de Render: el chequeo de `Origin` acepta `SITE_URL` y la IP real llega en `x-signal-client-ip` (`server/src/http/edge-gate.ts`).
+- Detrás de Pages, el servidor ve el host del origen (`api.proyectosignal.cl`) y la IP de Caddy: el chequeo de `Origin` acepta `SITE_URL` y la IP real llega en `x-signal-client-ip` (`server/src/http/edge-gate.ts`).
 - Una sección nueva del catálogo (`server/src/content/sections.ts`) se crea al arrancar el servidor con `createMissingSections`; ponle `visibleInicial: false` si necesita contenido antes de mostrarse. Toda imagen de sección se guarda con `imagenSchema` y pasa por `resolveSectionImages`: no confíes en la URL que manda el navegador.
 - Respaldos (`backers`: universidad, programa que financia) y colaboradores son cosas distintas: no los mezcles. Los respaldos van en el pie de todas las páginas y viajan en `getSite`; sus logos usan la placa `--placa-logo` (blanca en ambos temas).
 - El equipo se muestra de dos formas: en el inicio, círculos que crecen hasta ser una card (`EquipoFila.tsx`); en Nosotros, tarjetas grandes: hasta 5 por fila según el ancho del carrusel (consultas `@container` en `landing.css`) y, si no caben, carrusel (`EquipoTarjetas.tsx`, `useCarrusel.ts`). La foto pasa siempre por `FotoPersona` (encuadre con `object-position` y `--zoom`). Las cards del inicio quedan cerradas en el layout con `visibility: hidden` para poder medirlas: `.seccion:has(.equipo)` lleva `overflow-x: clip` para que no agreguen scroll horizontal.

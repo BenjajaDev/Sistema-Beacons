@@ -28,7 +28,7 @@ const url = `${origen}/api/public/beacons`;
 
 let respuesta;
 try {
-  // Render gratis puede tardar ~1 min en despertar.
+  // El servidor puede tardar en responder tras un reinicio.
   respuesta = await fetch(url, { signal: AbortSignal.timeout(90_000) });
 } catch (err) {
   fallar(`No se pudo conectar con ${url}: ${err.message}`);

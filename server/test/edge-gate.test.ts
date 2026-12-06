@@ -90,7 +90,7 @@ describe("IP de quien visita", () => {
 });
 
 describe("origen permitido detrás de Cloudflare", () => {
-  // El servidor ve el host de su plataforma (Render); el navegador envía el dominio público.
+  // El servidor ve el host de su origen (api.proyectosignal.cl); el navegador envía el dominio público.
   const app = buildTestApp({
     env: { EDGE_PROXY_SECRET: SECRETO, SITE_URL: "https://signal.example" },
   });

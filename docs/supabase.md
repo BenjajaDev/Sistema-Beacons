@@ -89,7 +89,7 @@ DIRECT_URL="postgresql://postgres.<ref>:<tu-contraseña>@aws-0-<region>.pooler.s
 - `DIRECT_URL` venía comentada con `#` en la plantilla: **quítale el `#`**.
 - No toques `TEST_DATABASE_URL`: las pruebas **borran** esa base, así que debe seguir apuntando a una base local terminada en `_test`, **nunca a Supabase**.
 
-**En producción** (Render, Railway, un VPS…) no subas el archivo: crea las mismas variables en el panel de variables de entorno de la plataforma, con el mismo nombre y valor (sin comillas, si la plataforma las agrega sola).
+**En producción** (el droplet) no subas el archivo al repositorio: crea las mismas variables en el entorno del servidor, con el mismo nombre y valor, y restringe quién puede leerlas.
 
 ## 5. Crear las tablas
 
@@ -280,4 +280,4 @@ La app no cambia por usar Supabase: sigue pidiendo `GET /beacons/:major/:minor` 
 | `SUPABASE_SERVICE_ROLE_KEY` | Solo con Storage            | `sb_secret_...` o `eyJ...` (service_role)                                              |
 | `SUPABASE_BUCKET`           | No (por defecto `media`)    | `media`                                                                                |
 
-El resto de la configuración de producción (Render, Cloudflare Pages, dominio y secretos) está en [`docs/cloudflare-pages.md`](cloudflare-pages.md).
+El resto de la configuración de producción (el droplet, Cloudflare Pages, dominio y secretos) está en [`docs/cloudflare-pages.md`](cloudflare-pages.md).

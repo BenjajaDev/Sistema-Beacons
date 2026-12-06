@@ -52,6 +52,10 @@ curl -I https://www.proyectosignal.cl/admin            # 404
 
 La app usa `https://www.proyectosignal.cl/` (en `BeaconsAndroid/gradle.properties`), que sí funciona.
 
+## Render
+
+Render está apagado: `render.yaml` se eliminó del repositorio (sigue en el historial de git) y los textos de despliegue ya hablan del droplet.
+
 ## Qué falta documentar
 
 Desde fuera no se puede ver cómo corre el servidor dentro del droplet. Cuando quien lo administra lo confirme, conviene completar aquí:
@@ -59,7 +63,6 @@ Desde fuera no se puede ver cómo corre el servidor dentro del droplet. Cuando q
 - Cómo se mantiene vivo el proceso (systemd, PM2 o Docker) y cómo se reinicia.
 - Cómo se publica una versión nueva (qué comandos, y quién los ejecuta).
 - Dónde están las variables de producción y quién tiene acceso. **Nunca** en el repositorio.
-- Qué pasa con Render: si sigue encendido como reversa o ya se apagó. `render.yaml` y los textos que dicen «Render» en `README.md`, `CLAUDE.md` y `docs/cloudflare-pages.md` se actualizan cuando eso esté claro.
 
 ## Recomendaciones para el droplet
 
@@ -68,4 +71,4 @@ Son comprobaciones, no cambios hechos:
 - **Cortafuegos:** solo 22, 80 y 443 abiertos. Desde fuera el puerto 3000 ya no responde, que es lo correcto.
 - **Respaldos:** el droplet tiene disco, así que el respaldo automático del servidor (`BACKUP_INTERVAL_HOURS`) puede activarse; pero un respaldo dentro del mismo droplet no sirve si el droplet se pierde. Copia algunos fuera de él o activa los respaldos de DigitalOcean.
 - **Memoria:** compilar la web con Vite necesita más de 1 GB; con menos, agrega swap.
-- **Reversa:** si algo falla en el droplet, `BACKEND_ORIGIN` en Cloudflare Pages se cambia a otro origen válido y se hace **Retry deployment**; hoy eso solo es posible mientras el servicio de Render siga disponible.
+- **Reversa:** al estar Render apagado, no hay otro origen al que cambiar `BACKEND_ORIGIN`. Si el droplet falla, la reversa es restaurarlo (por eso importan los respaldos fuera del droplet y las instantáneas de DigitalOcean).

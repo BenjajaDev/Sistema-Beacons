@@ -6,7 +6,7 @@ import {
 import { destinoDe, handleRequest, type AssetFetcher, type EdgeEnv } from "../src/proxy.ts";
 
 const PUBLICO = "https://signal.example";
-const SERVIDOR = "https://signal-api.onrender.com";
+const SERVIDOR = "https://api.proyectosignal.cl";
 const SECRETO = "secreto-de-la-function-0123456789abcdef0123";
 
 // Imita el binding ASSETS de Pages: archivos por ruta, /x.html redirige a /x y lo
@@ -243,7 +243,7 @@ describe("configuración", () => {
 
   it.each([
     ["sin BACKEND_ORIGIN", { BACKEND_ORIGIN: undefined }],
-    ["BACKEND_ORIGIN por http", { BACKEND_ORIGIN: "http://signal-api.onrender.com" }],
+    ["BACKEND_ORIGIN por http", { BACKEND_ORIGIN: "http://api.proyectosignal.cl" }],
     ["BACKEND_ORIGIN con ruta", { BACKEND_ORIGIN: `${SERVIDOR}/api` }],
     ["secreto corto", { EDGE_PROXY_SECRET: "corto" }],
   ])("%s → 500 sin revelar valores", async (_caso, overrides) => {

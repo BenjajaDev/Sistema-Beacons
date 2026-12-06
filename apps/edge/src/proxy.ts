@@ -37,7 +37,7 @@ const PREFIJOS_DEL_SERVIDOR = ["/api/", "/beacons/"];
 const DOCUMENTOS_DE_PAGES = new Set(["/index.html", "/404.html"]);
 const CON_EXTENSION = /\.[a-z0-9]+$/i;
 
-// Respuestas de Render o de Cloudflare cuando el servidor no está disponible.
+// Respuestas de Caddy o de Cloudflare cuando el servidor no está disponible.
 // El servidor nunca las emite: su 503 (/api/health) pasa tal cual.
 const ESTADOS_SIN_SERVIDOR = new Set([502, 504, 520, 521, 522, 523, 524, 525, 526, 530]);
 

@@ -6,9 +6,9 @@ import { z } from "zod";
 const HOSTS_LOCALES = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const edgeEnvSchema = z.object({
-  // Origen del servidor Express, por ejemplo https://signal-api.onrender.com.
+  // Origen del servidor Express, por ejemplo https://api.proyectosignal.cl.
   BACKEND_ORIGIN: z
-    .url("BACKEND_ORIGIN debe ser una URL completa, por ejemplo https://signal-api.onrender.com.")
+    .url("BACKEND_ORIGIN debe ser una URL completa, por ejemplo https://api.proyectosignal.cl.")
     .transform((valor) => new URL(valor))
     .refine(
       (url) =>

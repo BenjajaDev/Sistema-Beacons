@@ -26,7 +26,7 @@ object RetrofitClient {
         val client = OkHttpClient.Builder()
             .addInterceptor(logging)
             // La sincronización corre en segundo plano: puede esperar a que el
-            // servidor despierte (Render gratis tarda hasta ~1 min tras estar inactivo).
+            // servidor responda tras un reinicio o con la red lenta.
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .build()
