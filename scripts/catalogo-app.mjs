@@ -10,7 +10,7 @@
 import { writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 
-const PRODUCCION = "https://proyectosignal.pages.dev";
+const PRODUCCION = "https://www.proyectosignal.cl";
 const DESTINO = path.resolve(
   import.meta.dirname,
   "../BeaconsAndroid/app/src/main/assets/catalogo-beacons.json",
