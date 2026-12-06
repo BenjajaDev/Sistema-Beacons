@@ -2,6 +2,8 @@
 
 Esta guía publica SIGNAL en producción con tres servicios. **Producción se despliega siempre desde `main`**: el trabajo se hace en `develop` y llega a `main` por pull request. Cada merge a `main` publica el sitio solo.
 
+> **¿Servidor en un droplet en lugar de Render?** El paso 4 se reemplaza por [`docs/despliegue-droplet.md`](despliegue-droplet.md): Cloudflare Pages y Supabase quedan igual y solo cambia `BACKEND_ORIGIN`.
+
 > **Nunca compartas las credenciales.** Ni la contraseña de Supabase, ni la clave `service_role`, ni los secretos de abajo van en chats, issues, commits o capturas. Solo viven en el panel de Render y en el de Cloudflare.
 
 ## 0. Cómo se conectan las piezas

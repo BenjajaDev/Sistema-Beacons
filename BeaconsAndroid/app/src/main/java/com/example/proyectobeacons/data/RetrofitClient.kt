@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit
  *
  * La URL sale del tipo de build (BuildConfig.BASE_URL, definida en gradle.properties):
  *   - debug   -> signal.urlDesarrollo, el servidor local (HTTP en la red WiFi).
- *   - release -> signal.urlProduccion, https://proyectosignal.pages.dev/.
+ *   - release -> signal.urlProduccion, https://www.proyectosignal.cl/.
  */
 object RetrofitClient {
 
